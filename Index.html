@@ -1,0 +1,18 @@
+<!DOCTYPE html><html lang="ru"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>POKEMON PACKS</title><style>*{box-sizing:border-box}body{margin:0;background:#0f0f16;color:white;font-family:Arial;padding:12px}.top{display:flex;justify-content:space-between;align-items:center}.coins{color:#FFD700;font-weight:bold;font-size:18px}.card-box{background:#1b1b26;border-radius:15px;padding:16px;text-align:center;margin:12px 0}.big{font-size:70px}.btn{border:none;border-radius:10px;padding:13px;font-weight:bold;cursor:pointer;width:100%;margin:4px 0}.open{background:#00D4FF}.sell{background:#2EEA7A}.bonus{background:#252535;color:white}.inv{background:#1b1b26;border-radius:10px;padding:10px;margin:8px 0;display:flex;justify-content:space-between;align-items:center}.sbtn{background:#2EEA7A;border:none;border-radius:8px;padding:7px 10px;font-weight:bold}.allbtn{background:#FF4D4D;color:white;border:none;border-radius:8px;padding:7px 10px}.tabs{display:flex;gap:6px}.tab{flex:1;padding:10px;border-radius:10px;background:#252535;border:none;color:white;font-weight:bold}.tab.active{background:#FFD700;color:black}.item{font-size:11px;padding:4px 0;border-bottom:1px solid #222}</style></head><body>
+<div class="top"><b style="color:#FFD700">POKEMON PACKS</b><div class="coins" id="coins">🪙 500</div></div>
+<div id="stats" style="font-size:11px;color:#888">Пакетиков: 0 | Заработано: 0</div>
+<div class="card-box"><div class="big" id="emoji">🎴</div><div id="cname" style="font-weight:bold;font-size:17px">Нажми ОТКРЫТЬ ПАКЕТИК</div><div id="crarity" style="color:#aaa;font-size:11px"></div><div id="cprice" style="color:#2EEA7A;font-weight:bold"></div></div>
+<button class="btn open" onclick="openPack()">ОТКРЫТЬ ПАКЕТИК - 100 🪙</button>
+<button class="btn sell" onclick="sellOpened()">ПРОДАТЬ ВЫПАВШУЮ КАРТУ</button>
+<button class="btn bonus" onclick="bonus()">Бонус +200 монет</button>
+<div class="tabs"><button class="tab active" id="t1" onclick="showTab('inv')">🎒 Инвентарь</button><button class="tab" id="t2" onclick="showTab('chances')">📊 Все карты и шансы</button></div>
+<div id="inv"></div><div id="chances" style="display:none"></div>
+<script>
+let CARDS=[
+{name:"Pidgey",price:10,chance:12,rarity:"Обычная",emoji:"🐦",color:"#aaa"},
+{name:"Rattata",price:15,chance:11,rarity:"Обычная",emoji:"🐭",color:"#aaa"},
+{name:"Caterpie",price:20,chance:10,rarity:"Обычная",emoji:"🐛",color:"#aaa"},
+{name:"Weedle",price:20,chance:9,rarity:"Обычная",emoji:"🐛",color:"#aaa"},
+{name:"Magikarp",price:30,chance:8,rarity:"Обычная",emoji:"🐟",color:"#aaa"},
+{name:"Zubat",price:35,chance:7,rarity:"Обычная",emoji:"🦇",color:"#aaa"},
+{name:"Oddish",price:40,chance:6,rarity:"Обычная",emoji:"🌸",color:"#aaa"},
